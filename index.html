@@ -1,0 +1,1669 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RUSSIAN PRO — Урок 37 | BY AIARU</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@500;600;700;800;900&display=swap');
+
+:root{
+ --ink:#173849;
+ --blue:#246e9b;
+ --green:#138b7d;
+ --zoom:1;
+}
+*{box-sizing:border-box}
+html,body{
+ margin:0;min-height:100%;
+ font-family:"Noto Sans","Segoe UI",Arial,sans-serif;
+}
+body{
+ background:linear-gradient(125deg,#e9f8f0,#e8f3ff 54%,#fff4e9);
+ color:var(--ink);
+}
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.43;cursor:default}
+[hidden]{display:none!important}
+
+/* БОКОВАЯ ПАНЕЛЬ */
+.sidebar{
+ position:fixed;inset:0 auto 0 0;
+ width:294px;padding:16px;
+ background:#fffffffa;
+ border-right:1px solid #d3e4e8;
+ z-index:40;overflow:auto;
+ display:flex;flex-direction:column;gap:10px;
+ transition:transform .2s;
+}
+.sidebar h2{
+ color:#157c80;margin:12px 0 0;
+ font-size:25px;font-weight:900;
+}
+.sidebar small{
+ font-size:12px;color:#657f90;font-weight:800;
+}
+.side-btn{
+ background:#ebf6f8;
+ border:1px solid #c8e2e7;
+ border-radius:12px;padding:13px;width:100%;
+ font-size:13px;text-align:left;
+ color:#285b73;font-weight:900;
+}
+.side-btn.strong{
+ background:linear-gradient(110deg,#168b7a,#2981b8);
+ border:0;color:white;
+}
+.nav{display:grid;gap:5px;margin:12px 0}
+.nav button{
+ padding:13px;border:0;border-radius:11px;
+ text-align:left;background:transparent;
+ color:#416878;font-size:14px;font-weight:900;
+}
+.nav button.active{
+ background:linear-gradient(90deg,#d8f4e9,#e3f1ff);
+ border-left:4px solid #159980;color:#0d766d;
+}
+.side-bottom{
+ display:grid;gap:9px;margin-top:auto;
+}
+.side-bottom label{
+ font-size:13px;font-weight:900;color:#3d6476;
+}
+#zoom{width:100%;accent-color:#168e7b}
+.author{
+ text-align:center;color:#7394a1;
+ letter-spacing:2px;font-weight:900;font-size:12px;
+}
+.main{
+ margin-left:294px;min-height:100vh;
+ transition:margin-left .2s;
+}
+body.panel-hidden .sidebar{
+ transform:translateX(-110%);
+}
+body.panel-hidden .main{margin-left:0}
+#showPanel{
+ display:none;position:fixed;
+ top:14px;left:12px;z-index:70;
+ border:0;border-radius:12px;
+ background:#158b7b;color:white;
+ padding:9px 15px;font-size:24px;
+}
+body.panel-hidden #showPanel{display:block}
+
+/* ВЕРХНЯЯ ПАНЕЛЬ */
+.top{
+ position:sticky;top:0;z-index:20;
+ display:flex;gap:15px;align-items:center;
+ min-height:70px;padding:13px 24px;
+ background:#fffffff0;
+ border-bottom:1px solid #d2e7e9;
+}
+body.panel-hidden .top{padding-left:75px}
+.top strong{
+ font-size:17px;color:#117a83;font-weight:900;
+}
+.top-right{
+ display:flex;margin-left:auto;gap:9px;
+}
+.pill-info{
+ background:white;border:1px solid #d0e5e7;
+ border-radius:11px;padding:9px 12px;
+ font-size:17px;font-weight:900;white-space:nowrap;
+}
+.timer{color:#168a77}
+.clock{color:#246e9b}
+.progress{height:5px;background:#e0edee}
+.progress div{
+ height:100%;
+ background:linear-gradient(90deg,#11a88f,#57a4df);
+ transition:width .2s;
+}
+
+/* СТРАНИЦЫ УРОКА */
+.slide{
+ width:min(1170px,95%);
+ margin:27px auto 42px;
+ font-size:calc(23px * var(--zoom));
+ font-weight:750;line-height:1.78;
+ overflow-wrap:anywhere;
+}
+.slide h1{
+ font-size:1.92em;line-height:1.25;
+ color:#124c69;font-weight:900;
+ margin:13px 0 24px;
+}
+.slide h2{
+ font-size:1.38em;line-height:1.3;
+ color:#115e7a;font-weight:900;
+ margin:0 0 15px;
+}
+.slide h3{
+ font-size:1.08em;color:#148274;font-weight:900;
+}
+.slide p,.slide li{line-height:1.78}
+.muted{color:#526f80}
+.eyebrow{
+ display:inline-block;background:#daf6e9;
+ color:#0e8274;padding:8px 15px;
+ border-radius:99px;font-size:.68em;font-weight:900;
+}
+.card{
+ border:1px solid white;border-radius:23px;
+ background:#fffffff0;padding:27px;margin:20px 0;
+ box-shadow:0 12px 32px #235d7f13;
+}
+.hero{
+ background:linear-gradient(125deg,#e1f8e9,#e5f2ff,#fff1e7);
+ padding:37px;
+}
+.blue{background:linear-gradient(120deg,#e8f4ff,#fff)}
+.green{background:linear-gradient(120deg,#e4f9ed,#fff)}
+.note{
+ background:#fff7e0;border-left:5px solid #e3b453;
+ padding:18px;border-radius:0 13px 13px 0;
+ margin:15px 0;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;
+}
+.grid .card{margin:0}
+.action{
+ background:#e7f4f7;border:1px solid #c9e1e5;
+ border-radius:12px;padding:13px 18px;
+ font-size:.83em;font-weight:900;color:#225e76;
+}
+.action.primary{
+ border:0;
+ background:linear-gradient(105deg,#148f7e,#2c7fb7);
+ color:white;
+}
+.actions{
+ display:flex;gap:10px;flex-wrap:wrap;margin:17px 0;
+}
+.plan{
+ display:grid;grid-template-columns:120px 1fr;
+ gap:14px;border-bottom:1px solid #e0edef;
+ padding:13px 0;
+}
+.plan b{color:#118c7a}
+
+/* ИЛЛЮСТРАЦИИ */
+.figure{
+ background:white;border:1px solid #d0e7e8;
+ border-radius:23px;padding:17px;
+ margin:24px 0;text-align:center;
+}
+.figure svg{
+ display:block;width:100%;height:auto;max-height:390px;
+}
+.figure figcaption{
+ color:#4e7180;font-size:.74em;
+ font-weight:800;margin-top:13px;
+}
+
+/* КОНСПЕКТ */
+.notebook{
+ background:repeating-linear-gradient(
+  to bottom,#fffefa 0px,#fffefa 44px,
+  #dfebf4 45px,#fffefa 46px
+ )!important;
+ border-left:7px solid #e4a7ab;
+}
+.note-entry{
+ display:flex;gap:14px;align-items:flex-start;
+ background:#ffffffed;border:1px solid #d9e7ee;
+ border-radius:15px;margin:12px 0;padding:16px;
+}
+.note-number{
+ background:linear-gradient(125deg,#148e80,#307fb9);
+ color:white;flex-shrink:0;
+ display:grid;place-items:center;
+ border-radius:12px;width:46px;height:46px;
+ font-size:19px;font-weight:900;
+}
+.note-entry h3{margin:0 0 8px}
+.note-entry p{margin:0;font-size:.95em}
+
+/* УПРАЖНЕНИЯ И ОТВЕТЫ */
+.answer{
+ border:2px solid #bae7d0;
+ background:#e3f8ed;border-radius:15px;
+ padding:19px;margin-top:14px;
+}
+.task{
+ border-bottom:1px solid #e0ecef;padding:20px 0;
+}
+.task:last-child{border:0}
+.task h3{margin:0 0 11px}
+.student-name{
+ font-size:2.1em;color:#108777;font-weight:900;
+}
+.student-tags{
+ display:flex;flex-wrap:wrap;gap:8px;
+}
+.tag{
+ background:#eff6f9;border:1px solid #d4e5e9;
+ padding:8px 12px;border-radius:9px;
+ font-size:.75em;font-weight:900;
+}
+.tag.done{background:#d8f7e6;color:#107a65}
+
+/* ТЕСТ */
+.option{
+ display:block;width:100%;text-align:left;
+ padding:14px;border:2px solid #dbe9ef;
+ background:white;color:var(--ink);
+ border-radius:12px;margin:9px 0;
+ font-size:.91em;font-weight:900;
+}
+.option.selected{
+ border-color:#3b8db9;background:#e5f4ff;
+}
+.option.correct{
+ border-color:#1aa378;background:#dff6e8;
+}
+.option.wrong{
+ border-color:#d7787b;background:#ffeded;
+}
+
+/* ОЦЕНКИ */
+.grade-row{
+ display:grid;
+ grid-template-columns:1fr 120px 170px;
+ gap:12px;align-items:center;
+ padding:12px 0;border-bottom:1px solid #dfebed;
+}
+.grade-row input{
+ width:100%;min-width:0;border-radius:9px;
+ border:1px solid #cce2e6;padding:9px;
+}
+.grade-row span{
+ font-size:.72em;color:#4c7380;
+}
+
+/* НИЖНЯЯ НАВИГАЦИЯ */
+.footer{
+ position:sticky;bottom:0;z-index:18;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:10px;
+ padding:12px 23px;background:#ffffffef;
+ border-top:1px solid #d4e6ea;
+}
+.footer b{
+ font-size:12px;color:#8a9ea7;letter-spacing:2px;
+}
+.footer button{
+ border:1px solid #c9e1e5;border-radius:10px;
+ padding:11px 18px;background:white;
+ color:#2a6980;font-weight:900;
+}
+.footer button.primary{
+ border:0;background:#128a7a;color:white;
+}
+
+/* ИНТЕРАКТИВНАЯ ДОСКА */
+#openBoard{
+ position:fixed;top:91px;right:17px;z-index:30;
+ border:0;
+ background:linear-gradient(110deg,#168b7b,#2980b7);
+ color:white;border-radius:13px;
+ padding:13px 17px;font-size:14px;font-weight:900;
+ box-shadow:0 9px 22px #235f7c30;
+}
+.board{
+ position:fixed;inset:0;z-index:150;
+ background:white;display:none;flex-direction:column;
+}
+.board.visible{display:flex}
+#canvas{
+ width:100%;min-height:0;flex:1;
+ touch-action:none;cursor:crosshair;
+}
+.board-toolbar{
+ order:2;padding:9px;
+ background:#e5f7f2;border-top:2px solid #c3e4e0;
+ display:flex;gap:7px;flex-wrap:wrap;
+ align-items:center;justify-content:center;
+}
+.board-toolbar button{
+ font-size:12px;border-radius:8px;padding:9px;
+ border:1px solid #c8e0e4;background:white;
+ color:#2d6173;font-weight:900;
+}
+.board-toolbar .swatch{
+ width:32px;height:32px;padding:0;
+ border:3px solid white;border-radius:50%;
+}
+.board-toolbar .swatch.chosen{
+ outline:3px solid #2196ab;
+}
+.board-toolbar input{width:105px}
+
+@media(max-width:900px){
+ .sidebar{transform:translateX(-110%)}
+ .main{margin-left:0}
+ #showPanel{display:block}
+ .top{padding-left:69px}
+ .sidebar.mobile-open{transform:translateX(0)}
+}
+@media(max-width:650px){
+ .slide{font-size:calc(18px * var(--zoom))}
+ .slide h1{font-size:1.58em}
+ .grid{grid-template-columns:1fr}
+ .card,.hero{padding:19px}
+ .top{padding:9px 8px 9px 63px}
+ .top strong{font-size:12px}
+ .pill-info{font-size:11px;padding:7px}
+ .top-right{gap:4px}
+ .footer{padding:9px}
+ .footer b{display:none}
+ .footer button{font-size:12px;padding:9px}
+ .plan{grid-template-columns:90px 1fr}
+ .grade-row{
+  grid-template-columns:1fr 80px 96px;
+  font-size:12px;gap:5px;
+ }
+ #openBoard{
+  top:auto;bottom:76px;right:8px;
+  font-size:12px;padding:10px;
+ }
+ .board-toolbar{gap:4px;padding:5px}
+ .board-toolbar button{padding:6px;font-size:11px}
+}
+</style>
+</head>
+
+<body>
+
+<button id="showPanel" type="button"
+ aria-label="Открыть панель">☰</button>
+
+<aside class="sidebar" id="sidebar">
+ <button id="hidePanel" class="side-btn strong">
+  ☰ Скрыть панель
+ </button>
+
+ <h2>📚 RUSSIAN PRO</h2>
+ <small>
+  РУССКИЙ ЯЗЫК И ЛИТЕРАТУРА • 9 КЛАСС • УРОК 37
+ </small>
+
+ <nav class="nav" id="nav"></nav>
+
+ <div class="side-bottom">
+  <button class="side-btn strong" id="fullscreen">
+   ⛶ На весь экран
+  </button>
+  <button class="side-btn" id="timerToggle">
+   ▶ Запустить таймер
+  </button>
+  <button class="side-btn" id="timerReset">
+   ↺ Сбросить таймер
+  </button>
+  <label>Масштаб: <span id="zoomText">100%</span></label>
+  <input id="zoom" type="range"
+   min="25" max="300" step="25" value="100">
+  <div class="author">BY AIARU</div>
+ </div>
+</aside>
+
+<main class="main">
+ <header class="top">
+  <strong>📖 ИЗЛОЖЕНИЕ «ПОДАРОК»</strong>
+  <div class="top-right">
+   <span class="pill-info timer" id="timer">45:00</span>
+   <span class="pill-info clock" id="clock">--:--:--</span>
+  </div>
+ </header>
+
+ <div class="progress"><div id="progress"></div></div>
+
+ <article id="slide" class="slide"></article>
+
+ <footer class="footer">
+  <span id="pageCount">01 / 10</span>
+  <b>BY AIARU</b>
+  <div>
+   <button id="prev">← Назад</button>
+   <button class="primary" id="next">Далее →</button>
+  </div>
+ </footer>
+</main>
+
+<button id="openBoard" type="button">
+ ✏️ Доска для рисования
+</button>
+
+<div class="board" id="board">
+ <canvas id="canvas"></canvas>
+ <div class="board-toolbar">
+  <button id="pen">✏️ Ручка</button>
+  <button id="eraser">Ластик</button>
+
+  <button class="swatch chosen"
+   data-color="#163447"
+   style="background:#163447"
+   aria-label="Чёрный"></button>
+
+  <button class="swatch"
+   data-color="#e34b53"
+   style="background:#e34b53"
+   aria-label="Красный"></button>
+
+  <button class="swatch"
+   data-color="#2581d6"
+   style="background:#2581d6"
+   aria-label="Синий"></button>
+
+  <button class="swatch"
+   data-color="#17a67d"
+   style="background:#17a67d"
+   aria-label="Зелёный"></button>
+
+  <input id="brushSize" type="range"
+   min="2" max="34" value="5"
+   aria-label="Толщина линии">
+
+  <button id="undo">↶ Отменить</button>
+  <button id="clear">🗑 Очистить</button>
+  <button id="save">💾 Сохранить PNG</button>
+  <button id="closeBoard">✕ Закрыть</button>
+ </div>
+</div>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const names=[
+ "Айару","Марзия","Б. Камила","Т. Камила",
+ "Інжу","Іңкәр","Таңшолпан","Ясин",
+ "Мұхаммедәмин","Алижан","Азамат",
+ "Мұстафа","Моханнад"
+];
+
+const menu=[
+ ["🏠","Главная"],
+ ["🎯","Цели и план урока"],
+ ["📖","Учебный текст"],
+ ["📝","План изложения"],
+ ["📒","Полный конспект"],
+ ["📚","Словарная работа"],
+ ["✍️","Практические задания"],
+ ["🎲","Случайный ученик"],
+ ["✅","Проверочный тест"],
+ ["🏅","Итоги и домашнее задание"]
+];
+
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",
+ '"':"&quot;","'":"&#39;"
+}[c]));
+
+/* ТРЕНИРОВОЧНЫЙ ТЕКСТ */
+
+const sample=[
+ "В субботу Миша долго думал, что подарить бабушке на день рождения. В магазине он увидел красивые открытки и дорогие сувениры, но денег у него было немного.",
+
+ "Вернувшись домой, мальчик нашёл старую фотографию, на которой они с бабушкой гуляли в парке. Он решил сделать открытку своими руками. Миша аккуратно приклеил фотографию на плотную бумагу, украсил её рисунками и написал несколько тёплых слов.",
+
+ "Утром бабушка открыла конверт. Она долго смотрела на фотографию, а потом улыбнулась и обняла внука. Этот подарок напомнил ей о счастливом дне, который они провели вместе.",
+
+ "Миша понял: не каждый ценный подарок бывает дорогим. Иногда важнее всего внимание, память и искреннее желание порадовать близкого человека."
+];
+
+/* ПОЛНЫЙ КОНСПЕКТ */
+
+const notes=[
+ ["Изложение","Письменная передача содержания прочитанного или прослушанного текста с сохранением его смысла."],
+ ["Тема текста","То, о чём говорится в тексте."],
+ ["Основная мысль","Главное, что автор хочет донести до читателя."],
+ ["Тип речи","Способ изложения содержания: повествование, описание или рассуждение."],
+ ["Повествование","Тип речи, в котором последовательно рассказывается о событиях и действиях."],
+ ["Описание","Тип речи, в котором перечисляются признаки предмета, человека или явления."],
+ ["Рассуждение","Тип речи, в котором объясняется или доказывается определённая мысль."],
+ ["План","Краткая последовательность смысловых частей текста."],
+ ["Микротема","Отдельная небольшая смысловая часть общего текста."],
+ ["Абзац","Графически выделенная часть текста, объединённая одной мыслью."],
+ ["Ключевые слова","Слова и сочетания, помогающие восстановить содержание текста."],
+ ["Вступление","Начало текста, знакомящее с героями и обстоятельствами."],
+ ["Основная часть","Часть, в которой развиваются главные события."],
+ ["Заключение","Последняя часть, содержащая итог или вывод."],
+ ["Заголовок","Название, отражающее тему или идею текста."],
+ ["Герой произведения","Человек или другой персонаж, участвующий в событиях."],
+ ["Сюжет","Связанная последовательность событий произведения."],
+ ["Авторская позиция","Отношение автора к событиям и поступкам героев."],
+ ["Лексический повтор","Повторение слова, которое может связывать предложения, но чрезмерный повтор делает речь однообразной."],
+ ["Синонимы","Слова, близкие по значению и помогающие избегать ненужных повторов."],
+ ["Слова-связки","Сначала, затем, после этого, наконец — средства связи событий в повествовании."],
+ ["Подарок","То, что дарят другому человеку в знак внимания, уважения или любви."],
+ ["Доброта","Стремление помогать другим и заботиться об их благополучии."],
+ ["Благодарность","Чувство признательности за оказанную помощь и внимание."],
+ ["Последовательность","Порядок событий, который необходимо сохранить при пересказе."],
+ ["Редактирование","Проверка содержания, логики, орфографии и пунктуации после написания текста."]
+];
+
+/* ВОПРОСЫ ДЛЯ 13 УЧЕНИКОВ */
+
+const quick=[
+ ["Что такое изложение?","Письменный пересказ исходного текста с сохранением его смысла и последовательности."],
+ ["Как определить тему текста?","Ответить на вопрос: о чём говорится в тексте?"],
+ ["Что такое основная мысль?","Главный вывод или идея, которую автор хочет передать."],
+ ["Для чего нужен план?","Чтобы последовательно и без пропусков пересказать содержание."],
+ ["Что называется микротемой?","Отдельная смысловая часть текста."],
+ ["Какие три части обычно есть у повествования?","Вступление, основная часть и заключение."],
+ ["Назовите два слова-связки.","Например: сначала, затем, потом, наконец."],
+ ["Что такое ключевые слова?","Слова, помогающие восстановить основное содержание текста."],
+ ["Чем изложение отличается от сочинения?","В изложении передают содержание исходного текста; в сочинении создают собственный текст."],
+ ["Для чего нужны абзацы?","Чтобы отделять смысловые части текста."],
+ ["Как избежать повторов?","Использовать уместные синонимы и заменять некоторые слова местоимениями."],
+ ["Что проверяют после изложения?","Содержание, последовательность, орфографию и пунктуацию."],
+ ["В чём идея тренировочного текста «Подарок»?","Важна не стоимость подарка, а забота и искреннее внимание."]
+];
+
+/* ТЕСТ */
+
+const tests=[
+ ["Что такое изложение?",[
+  "Свободное сочинение",
+  "Письменный пересказ исходного текста",
+  "Стихотворение",
+  "Диалог"
+ ],1],
+
+ ["Что обозначает тема текста?",[
+  "То, о чём говорится",
+  "Имя автора",
+  "Число абзацев",
+  "Только заголовок"
+ ],0],
+
+ ["Основная мысль — это ...",[
+  "Любое слово",
+  "Первая буква",
+  "Главная идея автора",
+  "Последнее предложение"
+ ],2],
+
+ ["Зачем составляют план?",[
+  "Для украшения тетради",
+  "Для соблюдения порядка событий",
+  "Чтобы заменить изложение",
+  "Чтобы не читать текст"
+ ],1],
+
+ ["Что такое микротема?",[
+  "Отдельная смысловая часть",
+  "Фамилия героя",
+  "Словарь",
+  "Только вывод"
+ ],0],
+
+ ["Что относится к словам-связкам?",[
+  "Стол, окно",
+  "Красный, зелёный",
+  "Сначала, затем, наконец",
+  "Тихий, высокий"
+ ],2],
+
+ ["Как лучше избежать лишних повторов?",[
+  "Удалить все существительные",
+  "Использовать синонимы",
+  "Повторять слово чаще",
+  "Не использовать абзацы"
+ ],1],
+
+ ["Что следует сохранить в изложении?",[
+  "Только заголовок",
+  "Только диалоги",
+  "Только последнее предложение",
+  "Смысл и порядок событий"
+ ],3],
+
+ ["Как называется завершение текста?",[
+  "Вступление",
+  "Заключение",
+  "Заголовок",
+  "Микротема"
+ ],1],
+
+ ["Что нужно сделать перед сдачей работы?",[
+  "Проверить ошибки и логику",
+  "Закрыть тетрадь без проверки",
+  "Удалить заключение",
+  "Изменить сюжет"
+ ],0]
+];
+
+/* УПРАЖНЕНИЯ */
+
+const exercise=[
+ ["Определите тему тренировочного текста.",
+  "Подарок, сделанный своими руками, и забота о близком человеке."],
+
+ ["Сформулируйте основную мысль.",
+  "Искреннее внимание и добрые чувства важнее высокой цены подарка."],
+
+ ["Назовите главных героев.",
+  "Миша и его бабушка."],
+
+ ["Почему мальчик решил сделать открытку сам?",
+  "У него было немного денег, и он хотел подарить что-то личное и памятное."],
+
+ ["Составьте план из четырёх пунктов.",
+  "1. Поиски подарка. 2. Неожиданная идея. 3. Подарок бабушке. 4. Главный вывод Миши."],
+
+ ["Подберите синоним к слову «радость».",
+  "Например: счастье, восторг (в зависимости от контекста)."]
+];
+
+let page=0;
+let order=[];
+let randomPos=-1;
+let randomAnswer=false;
+let answers=Array(10).fill(null);
+let checked=false;
+let grades={};
+
+try{
+ grades=JSON.parse(
+  localStorage.getItem("rus37_aiaru_grades")||"{}"
+ );
+}catch{
+ grades={};
+}
+
+/* ТЕМАТИЧЕСКАЯ ИЛЛЮСТРАЦИЯ */
+
+function picture(){
+ return `
+ <figure class="figure">
+ <svg viewBox="0 0 920 360"
+ role="img" aria-label="Книга, подарок и открытка">
+  <rect width="920" height="360" rx="24" fill="#eef9ff"/>
+
+  <rect x="84" y="111" width="240" height="168"
+   rx="16" fill="#fff" stroke="#7dbfc6" stroke-width="7"/>
+  <path d="M205 115 v160" stroke="#7dbfc6" stroke-width="6"/>
+
+  <path d="M120 155 h65 m-65 32 h65 m55-32 h50 m-50 32 h50"
+   stroke="#c2dfe3" stroke-width="9" stroke-linecap="round"/>
+
+  <rect x="380" y="117" width="195" height="162"
+   rx="15" fill="#f5af91"/>
+
+  <rect x="463" y="117" width="29" height="162"
+   fill="#f9dd86"/>
+
+  <rect x="380" y="177" width="195" height="29"
+   fill="#f9dd86"/>
+
+  <path d="M480 117 C375 70 440 36 483 112
+   C530 37 594 74 480 117"
+   fill="none" stroke="#ef7b8b" stroke-width="21"/>
+
+  <rect x="643" y="128" width="209" height="136"
+   rx="9" fill="white" stroke="#8eb7da" stroke-width="6"/>
+
+  <path d="M648 134 L745 198 L849 134"
+   fill="none" stroke="#8eb7da" stroke-width="6"/>
+
+  <text x="206" y="324" font-size="25"
+   fill="#2f7183" text-anchor="middle">КНИГА</text>
+
+  <text x="478" y="324" font-size="25"
+   fill="#b45b51" text-anchor="middle">ПОДАРОК</text>
+
+  <text x="748" y="324" font-size="25"
+   fill="#2d75a3" text-anchor="middle">ОТКРЫТКА</text>
+ </svg>
+ <figcaption>
+  Иллюстрация к теме урока «Подарок»
+ </figcaption>
+ </figure>`;
+}
+
+/* СТРАНИЦА 1 */
+
+function home(){
+ return `
+ <section class="card hero">
+  <span class="eyebrow">
+   9 КЛАСС • РУССКИЙ ЯЗЫК И ЛИТЕРАТУРА • УРОК 37
+  </span>
+
+  <h1>🎁 Изложение «Подарок»</h1>
+
+  <p>
+   Учимся понимать исходный текст, составлять план
+   и грамотно передавать содержание своими словами.
+  </p>
+
+  <div class="actions">
+   <span class="eyebrow">45 минут</span>
+   <span class="eyebrow">13 учащихся</span>
+   <span class="eyebrow">Письменная работа</span>
+  </div>
+ </section>
+
+ ${picture()}
+
+ <section class="card blue">
+  <h2>Цель урока</h2>
+  <p>
+   Научиться определять тему и основную мысль,
+   выделять микротемы, составлять простой план
+   и писать связное изложение.
+  </p>
+ </section>
+
+ <button class="action primary" data-page="1">
+  Начать урок →
+ </button>`;
+}
+
+/* СТРАНИЦА 2 */
+
+function plan(){
+ const steps=[
+  ["3 мин","Организационный момент"],
+  ["7 мин","Что такое изложение?"],
+  ["8 мин","Чтение и анализ текста"],
+  ["10 мин","Подробный конспект"],
+  ["7 мин","Упражнения и случайный выбор"],
+  ["5 мин","Тест"],
+  ["3 мин","Проверка и оценивание"],
+  ["2 мин","Домашнее задание"]
+ ];
+
+ return `
+ <span class="eyebrow">01 • ЦЕЛИ УРОКА</span>
+ <h1>🎯 Цели и план урока</h1>
+
+ <section class="card">
+  <h2>План на 45 минут</h2>
+  ${steps.map(x=>`
+   <div class="plan">
+    <b>${x[0]}</b><span>${x[1]}</span>
+   </div>
+  `).join("")}
+ </section>
+
+ <section class="card green">
+  <h2>Ожидаемые результаты</h2>
+  <p>
+   Учащиеся смогут объяснить понятие «изложение»,
+   выделить смысловые части текста и написать
+   последовательный пересказ без искажения
+   основной мысли.
+  </p>
+ </section>`;
+}
+
+/* СТРАНИЦА 3 */
+
+function story(){
+ return `
+ <span class="eyebrow">02 • РАБОТА С ТЕКСТОМ</span>
+ <h1>📖 «Подарок» — тренировочный текст</h1>
+
+ <section class="card blue">
+  <div class="note">
+   <b>Важно:</b> это специально подготовленный
+   учебный текст, а не дословная страница учебника.
+   Для изложения именно по книге используйте
+   оригинальный текст на уроке.
+  </div>
+
+  ${sample.map(p=>`<p>${p}</p>`).join("")}
+ </section>
+
+ ${picture()}
+
+ <section class="card">
+  <h2>Вопросы для анализа</h2>
+  <p>
+   Кто главный герой? Как он выбирал подарок?
+   Почему бабушка обрадовалась? Чему научился Миша?
+  </p>
+ </section>`;
+}
+
+/* СТРАНИЦА 4 */
+
+function structure(){
+ return `
+ <span class="eyebrow">03 • ПЛАН ИЗЛОЖЕНИЯ</span>
+ <h1>📝 Как подготовить изложение</h1>
+
+ <section class="card">
+  <h2>Пример простого плана</h2>
+
+  <div class="plan">
+   <b>1</b><span>Миша ищет подарок бабушке</span>
+  </div>
+  <div class="plan">
+   <b>2</b><span>Мальчик делает открытку своими руками</span>
+  </div>
+  <div class="plan">
+   <b>3</b><span>Радость бабушки</span>
+  </div>
+  <div class="plan">
+   <b>4</b><span>Настоящая ценность подарка</span>
+  </div>
+ </section>
+
+ <section class="card green">
+  <h2>Алгоритм работы</h2>
+  <p>
+   Прочитайте текст → определите тему →
+   найдите главную мысль → разделите на смысловые
+   части → составьте план → выделите ключевые
+   слова → напишите изложение → проверьте работу.
+  </p>
+ </section>`;
+}
+
+/* СТРАНИЦА 5 */
+
+function notebook(){
+ return `
+ <span class="eyebrow">04 • МАТЕРИАЛ ДЛЯ ЗАПИСИ</span>
+ <h1>📒 Полный конспект</h1>
+
+ <section class="card hero">
+  <h2>Урок 37. Изложение «Подарок»</h2>
+  <p>
+   26 кратких определений и правил для
+   самостоятельной записи в тетрадь.
+  </p>
+  <button class="action primary" id="copyNotes">
+   📋 Скопировать конспект
+  </button>
+ </section>
+
+ ${[
+  [0,8,"I. Основные понятия"],
+  [8,17,"II. Структура текста"],
+  [17,26,"III. Язык и редактирование"]
+ ].map(g=>`
+  <section class="card notebook">
+   <h2>${g[2]}</h2>
+   ${notes.slice(g[0],g[1]).map((x,i)=>`
+    <div class="note-entry">
+     <span class="note-number">${g[0]+i+1}</span>
+     <div>
+      <h3>${esc(x[0])}</h3>
+      <p>${esc(x[1])}</p>
+     </div>
+    </div>
+   `).join("")}
+  </section>
+ `).join("")}
+
+ <section class="card green">
+  <h2>Итоговая запись</h2>
+  <p>
+   Изложение — это не механическое копирование
+   текста. Важно понять его смысл, выделить
+   главные события, соблюдать последовательность
+   и писать грамотно. Настоящая ценность подарка
+   может заключаться в заботе, внимании и
+   искренности.
+  </p>
+ </section>`;
+}
+
+/* СТРАНИЦА 6 */
+
+function vocab(){
+ const words=[
+  ["Подарок","То, что дарят другому человеку."],
+  ["Искренность","Открытость и правдивость чувств."],
+  ["Забота","Внимание к потребностям другого."],
+  ["Благодарность","Чувство признательности."],
+  ["Воспоминание","Сохранённый в памяти образ прошлого."],
+  ["Поступок","Осознанное действие человека."]
+ ];
+
+ return `
+ <span class="eyebrow">05 • СЛОВАРНАЯ РАБОТА</span>
+ <h1>📚 Новые слова</h1>
+
+ ${words.map((x,i)=>`
+  <section class="card">
+   <h2>${i+1}. ${x[0]}</h2>
+   <p>${x[1]}</p>
+  </section>
+ `).join("")}
+
+ <section class="card blue">
+  <h2>Задание</h2>
+  <p>
+   Составьте три предложения со словами
+   «подарок», «забота» и «благодарность».
+  </p>
+ </section>`;
+}
+
+/* СТРАНИЦА 7 */
+
+function practice(){
+ return `
+ <span class="eyebrow">06 • ПРАКТИКА</span>
+ <h1>✍️ Письменные задания</h1>
+
+ <p class="muted">
+  Сначала выполните задание самостоятельно.
+  Ответ откроется только после нажатия кнопки.
+ </p>
+
+ <section class="card">
+  ${exercise.map((x,i)=>`
+   <div class="task">
+    <h3>${i+1}. ${x[0]}</h3>
+    <button class="action primary" data-reveal="ex${i}">
+     👁 Показать ответ
+    </button>
+    <div class="answer" id="ex${i}" hidden>
+     ${x[1]}
+    </div>
+   </div>
+  `).join("")}
+ </section>`;
+}
+
+/* СТРАНИЦА 8 */
+
+function randomPage(){
+ const selected=randomPos>=0?order[randomPos]:null;
+
+ return `
+ <span class="eyebrow">07 • ИНДИВИДУАЛЬНЫЕ ВОПРОСЫ</span>
+ <h1>🎲 Случайный выбор ученика</h1>
+
+ <section class="card">
+  <p>
+   В каждом круге все 13 учащихся выбираются
+   в случайном порядке, без повторений.
+  </p>
+
+  ${selected===null?
+   `<h2>Нажмите «Выбрать ученика»</h2>`:
+   `
+   <div class="student-name">
+    ${esc(names[selected])}
+   </div>
+
+   <h2>${esc(quick[selected][0])}</h2>
+
+   ${randomAnswer?`
+    <div class="answer">
+     <b>Ответ:</b> ${esc(quick[selected][1])}
+    </div>
+   `:""}
+   `
+  }
+
+  <div class="actions">
+   <button class="action primary" id="pick"
+    ${randomPos===12?"disabled":""}>
+    🎲 ${selected===null?
+     "Выбрать ученика":"Следующий ученик"}
+   </button>
+
+   <button class="action" id="showAnswer"
+    ${selected===null?"disabled":""}>
+    ${randomAnswer?"🙈 Скрыть ответ":"👁 Показать ответ"}
+   </button>
+
+   <button class="action" id="resetRandom">
+    ↺ Начать заново
+   </button>
+  </div>
+
+  <p><b>Выбрано:</b> ${randomPos+1} из 13</p>
+ </section>
+
+ <section class="card">
+  <h2>Список учащихся</h2>
+  <div class="student-tags">
+   ${names.map((n,i)=>`
+    <span class="tag ${
+     order.slice(0,randomPos+1).includes(i)?"done":""
+    }">${esc(n)}</span>
+   `).join("")}
+  </div>
+ </section>`;
+}
+
+/* СТРАНИЦА 9 */
+
+function quiz(){
+ const score=answers.filter((n,i)=>n===tests[i][2]).length;
+
+ return `
+ <span class="eyebrow">08 • ПРОВЕРКА ЗНАНИЙ</span>
+ <h1>✅ Тест: 10 вопросов</h1>
+
+ <section class="card">
+  <p>
+   Выберите по одному варианту в каждом вопросе.
+   Правильные ответы появятся только после
+   нажатия «Проверить тест».
+  </p>
+ </section>
+
+ ${tests.map((q,i)=>`
+  <section class="card">
+   <h3>${i+1}. ${esc(q[0])}</h3>
+
+   ${q[1].map((v,j)=>`
+    <button
+     class="option ${
+      checked?
+      (j===q[2]?"correct":
+       answers[i]===j?"wrong":""):
+      answers[i]===j?"selected":""
+     }"
+     data-q="${i}"
+     data-opt="${j}"
+     ${checked?"disabled":""}>
+
+     ${"АБВГ"[j]}. ${esc(v)}
+    </button>
+   `).join("")}
+
+   ${checked?`
+    <div class="answer">
+     <b>Правильный ответ:</b>
+     ${esc(q[1][q[2]])}
+    </div>
+   `:""}
+  </section>
+ `).join("")}
+
+ <section class="card">
+  <div class="actions">
+   <button class="action primary" id="checkQuiz"
+    ${checked?"disabled":""}>
+    ✅ Проверить тест
+   </button>
+   <button class="action" id="resetQuiz">
+    ↺ Начать заново
+   </button>
+  </div>
+
+  ${checked?`
+   <div class="answer">
+    <h2>Результат: ${score} из 10</h2>
+    <p>Верных ответов: ${score*10}%</p>
+   </div>
+  `:""}
+ </section>`;
+}
+
+/* СТРАНИЦА 10 */
+
+function gradeLabel(v){
+ if(v===undefined)return "Не оценён";
+ return v>=90?"Отлично":
+        v>=75?"Хорошо":"Удовлетворительно";
+}
+
+function finalPage(){
+ return `
+ <span class="eyebrow">09 • ПОДВЕДЕНИЕ ИТОГОВ</span>
+ <h1>🏅 Оценивание и домашнее задание</h1>
+
+ <section class="card">
+  <h2>Оценивание учащихся</h2>
+
+  ${names.map((n,i)=>`
+   <div class="grade-row">
+    <b>${esc(n)}</b>
+    <input data-grade="${i}"
+     type="number" min="55" max="100"
+     step="1" placeholder="55–100"
+     value="${grades[i]??""}">
+    <span>${gradeLabel(grades[i])}</span>
+   </div>
+  `).join("")}
+
+  <div class="actions">
+   <button class="action primary" id="exportGrades">
+    ⬇ Скачать оценки (CSV)
+   </button>
+  </div>
+ </section>
+
+ <section class="card blue">
+  <h2>📝 Домашнее задание</h2>
+
+  <p>
+   <b>1.</b> Запишите в тетради простой
+   план текста «Подарок».
+  </p>
+
+  <p>
+   <b>2.</b> Напишите связное изложение
+   объёмом примерно 120–150 слов по тексту,
+   который изучали на уроке.
+  </p>
+
+  <p>
+   <b>3.</b> Проверьте орфографию,
+   пунктуацию и деление на абзацы.
+  </p>
+ </section>
+
+ <section class="card hero" style="text-align:center">
+  <h1>Спасибо за работу!</h1>
+  <h2>BY AIARU</h2>
+ </section>`;
+}
+
+/* УПРАВЛЕНИЕ СТРАНИЦАМИ */
+
+const pages=[
+ home,plan,story,structure,notebook,
+ vocab,practice,randomPage,quiz,finalPage
+];
+
+$("nav").innerHTML=menu.map((x,i)=>`
+ <button data-page="${i}">
+  ${x[0]} ${x[1]}
+ </button>
+`).join("");
+
+function render(){
+ $("slide").innerHTML=pages[page]();
+
+ document.querySelectorAll("#nav button").forEach((n,i)=>{
+  n.classList.toggle("active",i===page);
+ });
+
+ $("pageCount").textContent=
+  String(page+1).padStart(2,"0")+" / "+pages.length;
+
+ $("progress").style.width=
+  (100*(page+1)/pages.length)+"%";
+
+ $("prev").disabled=page===0;
+ $("next").disabled=page===pages.length-1;
+}
+
+function go(i){
+ if(i<0||i>=pages.length)return;
+
+ page=i;
+ render();
+ window.scrollTo(0,0);
+ $("sidebar").classList.remove("mobile-open");
+}
+
+$("prev").onclick=()=>go(page-1);
+$("next").onclick=()=>go(page+1);
+
+/* СЛУЧАЙНЫЙ ПОРЯДОК УЧАЩИХСЯ */
+
+function shuffle13(){
+ const arr=names.map((_,i)=>i);
+
+ for(let i=arr.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [arr[i],arr[j]]=[arr[j],arr[i]];
+ }
+
+ return arr;
+}
+
+/* ОБЩИЕ КНОПКИ */
+
+document.addEventListener("click",e=>{
+ const nav=e.target.closest("[data-page]");
+
+ if(nav){
+  go(Number(nav.dataset.page));
+  return;
+ }
+
+ const b=e.target.closest("[data-reveal]");
+
+ if(b){
+  const target=$(b.dataset.reveal);
+  target.hidden=!target.hidden;
+
+  b.textContent=target.hidden?
+   "👁 Показать ответ":"🙈 Скрыть ответ";
+  return;
+ }
+
+ const option=e.target.closest("[data-opt]");
+
+ if(option&&!checked){
+  const qi=Number(option.dataset.q);
+
+  answers[qi]=Number(option.dataset.opt);
+
+  document.querySelectorAll(
+   `[data-q="${qi}"]`
+  ).forEach(btn=>{
+   btn.classList.toggle("selected",btn===option);
+  });
+ }
+});
+
+/* КНОПКИ ВНУТРИ УРОКА */
+
+$("slide").addEventListener("click",e=>{
+ switch(e.target.id){
+
+ case "copyNotes":{
+  const str=
+   "Урок 37. Изложение «Подарок»\n"+
+   notes.map((x,i)=>
+    `${i+1}. ${x[0]} — ${x[1]}`
+   ).join("\n");
+
+  const t=document.createElement("textarea");
+  t.value=str;
+  document.body.appendChild(t);
+  t.select();
+
+  const ok=document.execCommand("copy");
+  t.remove();
+
+  alert(ok?
+   "Конспект скопирован!":
+   "Не удалось скопировать.");
+  break;
+ }
+
+ case "pick":{
+  if(!order.length){
+   order=shuffle13();
+   randomPos=-1;
+  }
+
+  if(randomPos<12)randomPos++;
+
+  randomAnswer=false;
+  render();
+  break;
+ }
+
+ case "showAnswer":{
+  randomAnswer=!randomAnswer;
+  render();
+  break;
+ }
+
+ case "resetRandom":{
+  order=[];
+  randomPos=-1;
+  randomAnswer=false;
+  render();
+  break;
+ }
+
+ case "checkQuiz":{
+  if(answers.some(a=>a===null)){
+   alert("Ответьте сначала на все 10 вопросов.");
+   break;
+  }
+
+  checked=true;
+  render();
+  break;
+ }
+
+ case "resetQuiz":{
+  answers=Array(10).fill(null);
+  checked=false;
+  render();
+  break;
+ }
+
+ case "exportGrades":{
+  const rows=[
+   ["Ученик","Баллы"],
+   ...names.map((n,i)=>[n,grades[i]??""])
+  ];
+
+  const csv="\uFEFF"+rows.map(row=>
+   row.map(x=>
+    '"'+String(x).replace(/"/g,'""')+'"'
+   ).join(";")
+  ).join("\r\n");
+
+  const u=URL.createObjectURL(
+   new Blob([csv],{type:"text/csv;charset=utf-8"})
+  );
+
+  const a=document.createElement("a");
+  a.href=u;
+  a.download="RUS37-BY-AIARU-Оценки.csv";
+  a.click();
+
+  setTimeout(()=>URL.revokeObjectURL(u),1000);
+  break;
+ }
+
+ }
+});
+
+/* СОХРАНЕНИЕ ОЦЕНОК */
+
+$("slide").addEventListener("change",e=>{
+ const input=e.target.closest("[data-grade]");
+ if(!input)return;
+
+ const i=Number(input.dataset.grade);
+
+ if(input.value===""){
+  delete grades[i];
+ }else{
+  const n=Number(input.value);
+
+  if(!Number.isInteger(n)||n<55||n>100){
+   alert("Введите целое число от 55 до 100.");
+   input.value=grades[i]??"";
+   return;
+  }
+
+  grades[i]=n;
+ }
+
+ try{
+  localStorage.setItem(
+   "rus37_aiaru_grades",JSON.stringify(grades)
+  );
+ }catch{}
+
+ input.parentElement.querySelector("span")
+  .textContent=gradeLabel(grades[i]);
+});
+
+/* БОКОВАЯ ПАНЕЛЬ */
+
+$("hidePanel").onclick=()=>{
+ document.body.classList.add("panel-hidden");
+ $("sidebar").classList.remove("mobile-open");
+};
+
+$("showPanel").onclick=()=>{
+ document.body.classList.remove("panel-hidden");
+
+ if(innerWidth<=900){
+  $("sidebar").classList.toggle("mobile-open");
+ }
+};
+
+/* ПОЛНОЭКРАННЫЙ РЕЖИМ */
+
+$("fullscreen").onclick=async()=>{
+ try{
+  if(document.fullscreenElement){
+   await document.exitFullscreen();
+  }else{
+   await document.documentElement.requestFullscreen();
+  }
+ }catch{
+  alert("Нажмите F11 для полноэкранного режима.");
+ }
+};
+
+document.addEventListener("fullscreenchange",()=>{
+ $("fullscreen").textContent=document.fullscreenElement?
+  "⛶ Выйти из полноэкранного режима":
+  "⛶ На весь экран";
+});
+
+/* МАСШТАБ */
+
+$("zoom").oninput=e=>{
+ const v=Number(e.target.value);
+
+ document.documentElement.style.setProperty(
+  "--zoom",String(v/100)
+ );
+
+ $("zoomText").textContent=v+"%";
+};
+
+/* ТАЙМЕР 45 МИНУТ И ВРЕМЯ АЛМАТЫ */
+
+let remaining=2700;
+let running=false;
+let endAt=0;
+
+function tick(){
+ const s=running?
+  Math.max(0,Math.ceil((endAt-Date.now())/1000)):
+  remaining;
+
+ if(running&&s===0){
+  running=false;
+  remaining=0;
+  alert("45 минут урока истекли!");
+ }
+
+ $("timer").textContent=
+  String(Math.floor(s/60)).padStart(2,"0")+":"+
+  String(s%60).padStart(2,"0");
+
+ $("timerToggle").textContent=running?
+  "⏸ Остановить таймер":
+  "▶ Запустить таймер";
+
+ $("clock").textContent=new Intl.DateTimeFormat(
+  "ru-RU",{
+   timeZone:"Asia/Almaty",
+   hour:"2-digit",minute:"2-digit",
+   second:"2-digit",hourCycle:"h23"
+  }
+ ).format(new Date());
+}
+
+$("timerToggle").onclick=()=>{
+ if(running){
+  remaining=Math.max(
+   0,Math.ceil((endAt-Date.now())/1000)
+  );
+  running=false;
+ }else if(remaining>0){
+  endAt=Date.now()+remaining*1000;
+  running=true;
+ }
+
+ tick();
+};
+
+$("timerReset").onclick=()=>{
+ if(confirm("Сбросить таймер до 45:00?")){
+  remaining=2700;
+  running=false;
+  tick();
+ }
+};
+
+setInterval(tick,1000);
+
+/* ИНТЕРАКТИВНАЯ ДОСКА */
+
+(function(){
+ const board=$("board");
+ const canvas=$("canvas");
+ const ctx=canvas.getContext("2d");
+
+ let strokes=[];
+ let active=null;
+ let drawing=false;
+ let color="#163447";
+ let width=5;
+ let erase=false;
+
+ function redraw(){
+  const w=canvas.clientWidth;
+  const h=canvas.clientHeight;
+
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle="white";
+  ctx.fillRect(0,0,w,h);
+
+  for(const s of strokes){
+   ctx.lineCap="round";
+   ctx.lineJoin="round";
+   ctx.lineWidth=s.width;
+   ctx.strokeStyle=s.color;
+   ctx.fillStyle=s.color;
+   ctx.beginPath();
+
+   if(s.points.length===1){
+    const p=s.points[0];
+    ctx.arc(
+     p.x*w,p.y*h,s.width/2,0,Math.PI*2
+    );
+    ctx.fill();
+   }else{
+    s.points.forEach((p,i)=>{
+     if(i){
+      ctx.lineTo(p.x*w,p.y*h);
+     }else{
+      ctx.moveTo(p.x*w,p.y*h);
+     }
+    });
+    ctx.stroke();
+   }
+  }
+ }
+
+ function resize(){
+  const d=Math.min(devicePixelRatio||1,2);
+
+  canvas.width=Math.round(canvas.clientWidth*d);
+  canvas.height=Math.round(canvas.clientHeight*d);
+
+  ctx.setTransform(d,0,0,d,0,0);
+  redraw();
+ }
+
+ function point(e){
+  const r=canvas.getBoundingClientRect();
+
+  return{
+   x:Math.max(0,Math.min(
+    1,(e.clientX-r.left)/r.width
+   )),
+   y:Math.max(0,Math.min(
+    1,(e.clientY-r.top)/r.height
+   ))
+  };
+ }
+
+ canvas.onpointerdown=e=>{
+  if(!e.isPrimary)return;
+
+  drawing=true;
+  canvas.setPointerCapture(e.pointerId);
+
+  active={
+   color:erase?"white":color,
+   width:erase?width*5:width,
+   points:[point(e)]
+  };
+
+  strokes.push(active);
+  redraw();
+ };
+
+ canvas.onpointermove=e=>{
+  if(drawing&&active){
+   active.points.push(point(e));
+   redraw();
+  }
+ };
+
+ const finish=()=>{
+  drawing=false;
+  active=null;
+ };
+
+ canvas.onpointerup=finish;
+ canvas.onpointercancel=finish;
+ canvas.onlostpointercapture=finish;
+
+ $("openBoard").onclick=()=>{
+  board.classList.add("visible");
+  resize();
+ };
+
+ $("closeBoard").onclick=()=>{
+  board.classList.remove("visible");
+ };
+
+ $("pen").onclick=()=>erase=false;
+ $("eraser").onclick=()=>erase=true;
+
+ document.querySelectorAll(".swatch").forEach(b=>{
+  b.onclick=()=>{
+   color=b.dataset.color;
+   erase=false;
+
+   document.querySelectorAll(".swatch").forEach(x=>{
+    x.classList.toggle("chosen",x===b);
+   });
+  };
+ });
+
+ $("brushSize").oninput=e=>{
+  width=Number(e.target.value);
+ };
+
+ $("undo").onclick=()=>{
+  strokes.pop();
+  redraw();
+ };
+
+ $("clear").onclick=()=>{
+  if(confirm("Очистить доску?")){
+   strokes=[];
+   redraw();
+  }
+ };
+
+ $("save").onclick=()=>{
+  redraw();
+
+  const a=document.createElement("a");
+  a.href=canvas.toDataURL("image/png");
+  a.download="RUS37-BY-AIARU-Доска.png";
+  a.click();
+ };
+
+ window.addEventListener("resize",()=>{
+  if(board.classList.contains("visible"))resize();
+ });
+
+ document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&board.classList.contains("visible")){
+   $("closeBoard").click();
+  }
+ });
+})();
+
+/* ЗАПУСК */
+
+render();
+tick();
+</script>
+</body>
+</html>

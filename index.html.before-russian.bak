@@ -1,0 +1,1597 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>РУССКИЙ ЯЗЫК И ЛИТЕРАТУРА — Урок 37</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;height:100%}
+    body{
+      font-family: Arial, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg,#eef8f4 0%,#f6fbff 50%,#fff8ef 100%);
+      color:#143447;
+      overflow:hidden;
+    }
+
+    .app{
+      display:flex;
+      width:100%;
+      height:100vh;
+    }
+
+    .sidebar{
+      width:300px;
+      min-width:300px;
+      background:linear-gradient(180deg,#ffffff 0%,#eef7fb 100%);
+      border-right:2px solid #d8e8ef;
+      padding:18px 14px;
+      overflow:auto;
+      transition:.25s ease;
+    }
+
+    .app.collapsed .sidebar{
+      width:88px;
+      min-width:88px;
+      padding:18px 10px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+      padding:8px 6px 16px 6px;
+      border-bottom:2px solid #e5eef3;
+    }
+
+    .brand-icon{
+      width:54px;
+      height:54px;
+      border-radius:18px;
+      background:linear-gradient(135deg,#ffb36b,#ff7a7a);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:28px;
+      flex-shrink:0;
+      box-shadow:0 8px 18px rgba(0,0,0,.09);
+    }
+
+    .brand h1{
+      margin:0;
+      font-size:28px;
+      font-weight:900;
+      color:#0d5f72;
+      line-height:1.05;
+    }
+
+    .brand p{
+      margin:5px 0 0;
+      font-size:15px;
+      color:#68889a;
+      font-weight:700;
+    }
+
+    .app.collapsed .brand-text,
+    .app.collapsed .nav-label,
+    .app.collapsed .side-title,
+    .app.collapsed .status-text,
+    .app.collapsed .zoom-text{
+      display:none;
+    }
+
+    .side-controls{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-bottom:16px;
+    }
+
+    .side-btn,
+    .nav-btn,
+    .small-btn,
+    .action-btn,
+    .option-btn{
+      border:none;
+      cursor:pointer;
+      border-radius:16px;
+      transition:.2s ease;
+      font-family:inherit;
+    }
+
+    .side-btn{
+      width:100%;
+      text-align:left;
+      padding:14px 14px;
+      font-size:17px;
+      font-weight:900;
+      color:#12475c;
+      background:#f1f8fb;
+      border:2px solid #d7e9ef;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .side-btn:hover{transform:translateY(-1px);background:#e7f5fb}
+    .side-btn .icon{font-size:20px;flex-shrink:0}
+
+    .zoom-box,.status-box{
+      background:#ffffff;
+      border:2px solid #d9e8ef;
+      border-radius:18px;
+      padding:13px;
+      margin-bottom:14px;
+    }
+
+    .side-title{
+      font-size:14px;
+      font-weight:900;
+      color:#668090;
+      margin-bottom:10px;
+      letter-spacing:.4px;
+      text-transform:uppercase;
+    }
+
+    .zoom-row{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .small-btn{
+      padding:10px 12px;
+      background:#0f8a7e;
+      color:white;
+      font-size:18px;
+      font-weight:900;
+      min-width:46px;
+    }
+
+    .small-btn:hover{background:#0b786d}
+    .zoom-text{
+      font-size:18px;
+      font-weight:900;
+      color:#114960;
+      padding:0 6px;
+    }
+
+    .status-item{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:8px 0;
+      border-bottom:1px dashed #dce8ee;
+    }
+
+    .status-item:last-child{border-bottom:none}
+    .status-label{
+      font-size:15px;
+      font-weight:900;
+      color:#5d7989;
+    }
+    .status-value{
+      font-size:19px;
+      font-weight:900;
+      color:#0b6780;
+      text-align:right;
+    }
+
+    .nav{
+      display:flex;
+      flex-direction:column;
+      gap:9px;
+      padding-bottom:20px;
+    }
+
+    .nav-btn{
+      width:100%;
+      text-align:left;
+      padding:14px 14px;
+      background:#ffffff;
+      border:2px solid #e1edf2;
+      color:#15465c;
+      font-size:18px;
+      font-weight:900;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .nav-btn:hover{background:#f5fbff}
+    .nav-btn.active{
+      background:linear-gradient(135deg,#dbfff3,#e9f7ff);
+      border-color:#8ed5c5;
+      color:#0c6f67;
+      box-shadow:0 8px 18px rgba(30,110,130,.08);
+    }
+
+    .nav-icon{
+      font-size:21px;
+      flex-shrink:0;
+      width:28px;
+      text-align:center;
+    }
+
+    .main{
+      flex:1;
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .topbar{
+      height:84px;
+      flex-shrink:0;
+      background:rgba(255,255,255,.82);
+      backdrop-filter:blur(7px);
+      border-bottom:2px solid #dbe9ef;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 22px;
+      gap:14px;
+    }
+
+    .topbar h2{
+      margin:0;
+      font-size:32px;
+      color:#0a5e72;
+      font-weight:900;
+      line-height:1.1;
+    }
+
+    .topbar p{
+      margin:4px 0 0;
+      color:#6c8797;
+      font-size:16px;
+      font-weight:800;
+    }
+
+    .page-badge{
+      flex-shrink:0;
+      background:linear-gradient(135deg,#0f8f80,#2a84b8);
+      color:white;
+      font-weight:900;
+      font-size:20px;
+      padding:14px 18px;
+      border-radius:18px;
+      box-shadow:0 10px 18px rgba(0,0,0,.08);
+      text-align:center;
+      min-width:108px;
+    }
+
+    .content-scroll{
+      flex:1;
+      overflow:auto;
+      padding:24px;
+    }
+
+    .slide{
+      max-width:1250px;
+      margin:0 auto;
+      transform-origin:top center;
+      transition:.2s ease;
+    }
+
+    .eyebrow{
+      display:inline-block;
+      padding:10px 16px;
+      border-radius:999px;
+      background:#e9f7fb;
+      color:#117085;
+      font-size:14px;
+      font-weight:900;
+      letter-spacing:.35px;
+      margin-bottom:14px;
+    }
+
+    .hero,
+    .card,
+    .note-card,
+    .test-card{
+      background:rgba(255,255,255,.96);
+      border:2px solid #dceaf0;
+      border-radius:28px;
+      box-shadow:0 10px 25px rgba(18,64,86,.06);
+      margin-bottom:22px;
+    }
+
+    .hero{
+      padding:30px;
+      background:linear-gradient(135deg,#ffffff 0%,#f3fbff 48%,#eefaf4 100%);
+    }
+
+    .hero h1{
+      margin:0 0 14px;
+      font-size:56px;
+      line-height:1.08;
+      color:#094d67;
+      font-weight:900;
+    }
+
+    .hero .big{
+      font-size:27px;
+      line-height:1.7;
+      font-weight:800;
+      color:#24495d;
+    }
+
+    .card{
+      padding:24px 24px 18px;
+    }
+
+    .card h2{
+      margin:0 0 14px;
+      font-size:36px;
+      color:#0a6378;
+      font-weight:900;
+      line-height:1.2;
+    }
+
+    .card h3{
+      margin:0 0 10px;
+      font-size:28px;
+      color:#0f7b72;
+      font-weight:900;
+      line-height:1.25;
+    }
+
+    .card p,
+    .card li{
+      font-size:25px;
+      line-height:1.8;
+      color:#1c4156;
+      font-weight:800;
+    }
+
+    .card ul,
+    .card ol{margin:0 0 6px 24px;padding:0}
+    .card li{margin:9px 0}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+      gap:18px;
+    }
+
+    .photo-card{
+      background:linear-gradient(145deg,#fffaf3,#f7fbff);
+      border:2px solid #e3ecf1;
+      border-radius:24px;
+      padding:22px;
+      text-align:center;
+      min-height:260px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+    }
+
+    .photo-icon{
+      width:100px;
+      height:100px;
+      border-radius:26px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:48px;
+      margin-bottom:16px;
+      background:linear-gradient(135deg,#ffe29a,#b7f0ea);
+      box-shadow:0 10px 18px rgba(0,0,0,.07);
+    }
+
+    .photo-card h3{
+      margin:0 0 10px;
+      font-size:28px;
+      color:#0b6e78;
+      font-weight:900;
+    }
+
+    .photo-card p{
+      margin:0;
+      font-size:22px;
+      line-height:1.6;
+      font-weight:800;
+      color:#325266;
+    }
+
+    .two-col{
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:20px;
+    }
+
+    .badge-list{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .badge{
+      padding:12px 16px;
+      border-radius:999px;
+      background:#eef8ff;
+      border:2px solid #dbeaf3;
+      color:#0c6981;
+      font-size:20px;
+      font-weight:900;
+    }
+
+    .note-sheet{
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          #fffefa 0px,
+          #fffefa 46px,
+          #dfeaf5 47px,
+          #fffefa 48px
+        );
+      border-left:8px solid #f0a4a8;
+      padding:24px;
+      border-radius:24px;
+      border:2px solid #dae8ef;
+      margin-bottom:18px;
+    }
+
+    .note-row{
+      display:flex;
+      gap:16px;
+      align-items:flex-start;
+      background:rgba(255,255,255,.92);
+      border:1px solid #dce8ee;
+      border-radius:18px;
+      padding:15px;
+      margin:12px 0;
+    }
+
+    .note-num{
+      width:52px;
+      height:52px;
+      flex-shrink:0;
+      border-radius:16px;
+      background:linear-gradient(135deg,#0f8d80,#2d85b9);
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:22px;
+      font-weight:900;
+    }
+
+    .note-row h4{
+      margin:0 0 8px;
+      font-size:25px;
+      color:#0f7a71;
+      font-weight:900;
+    }
+
+    .note-row p{
+      margin:0;
+      font-size:22px;
+      line-height:1.75;
+      font-weight:800;
+      color:#1d4257;
+    }
+
+    .practice-block{
+      background:#fcfeff;
+      border:2px solid #dce8ef;
+      border-radius:22px;
+      padding:18px;
+      margin:16px 0;
+    }
+
+    .practice-block summary{
+      cursor:pointer;
+      font-size:22px;
+      font-weight:900;
+      color:#0f6d84;
+      padding:10px 0;
+    }
+
+    .answer-box{
+      margin-top:12px;
+      padding:16px;
+      background:#eefbf4;
+      border:2px solid #cdebd8;
+      border-radius:18px;
+      font-size:22px;
+      line-height:1.75;
+      color:#205141;
+      font-weight:900;
+    }
+
+    .action-row{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+
+    .action-btn{
+      padding:14px 18px;
+      background:linear-gradient(135deg,#0e8b7e,#2c7fb2);
+      color:white;
+      font-size:20px;
+      font-weight:900;
+      box-shadow:0 10px 18px rgba(0,0,0,.08);
+    }
+
+    .action-btn.secondary{
+      background:#f0f7fb;
+      color:#14516a;
+      border:2px solid #d9e8ef;
+      box-shadow:none;
+    }
+
+    .quick-box{
+      padding:22px;
+      border-radius:24px;
+      border:2px solid #d8e8ef;
+      background:linear-gradient(135deg,#fffaf4,#f2fbff);
+      margin-top:16px;
+    }
+
+    .quick-question{
+      font-size:30px;
+      font-weight:900;
+      color:#0a5f73;
+      line-height:1.5;
+      margin-bottom:16px;
+    }
+
+    .quick-answer{
+      font-size:23px;
+      line-height:1.8;
+      font-weight:800;
+      color:#244a5d;
+      padding:16px;
+      border-radius:18px;
+      background:#eefbf1;
+      border:2px solid #d3ecd8;
+      margin-top:14px;
+      display:none;
+    }
+
+    .option-btn{
+      width:100%;
+      text-align:left;
+      padding:16px 18px;
+      margin:10px 0;
+      background:#f6fbfd;
+      border:2px solid #dce9ef;
+      color:#173f56;
+      font-size:21px;
+      font-weight:900;
+    }
+
+    .option-btn.selected{
+      background:#dff7ef;
+      border-color:#84d5b8;
+      color:#0e6b62;
+    }
+
+    .option-btn.correct{
+      background:#daf6df;
+      border-color:#7cc98d;
+      color:#0e6f2f;
+    }
+
+    .option-btn.wrong{
+      background:#ffe4e4;
+      border-color:#f2a4a4;
+      color:#8f2424;
+    }
+
+    .test-result{
+      margin-top:18px;
+      padding:18px;
+      border-radius:20px;
+      background:#eef8ff;
+      border:2px solid #d8e8f1;
+      color:#104f68;
+      font-size:25px;
+      font-weight:900;
+      display:none;
+    }
+
+    .pager{
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      margin-top:24px;
+      margin-bottom:10px;
+    }
+
+    .pager button{
+      flex:1;
+      max-width:260px;
+      border:none;
+      cursor:pointer;
+      border-radius:18px;
+      padding:16px 20px;
+      font-size:22px;
+      font-weight:900;
+      color:white;
+      background:linear-gradient(135deg,#0e8c80,#2c7fb2);
+      box-shadow:0 10px 18px rgba(0,0,0,.08);
+    }
+
+    .footer{
+      margin-top:14px;
+      padding:18px 0 10px;
+      text-align:center;
+      font-size:22px;
+      font-weight:900;
+      color:#668291;
+    }
+
+    .footer strong{color:#0b647d}
+
+    @media(max-width:1100px){
+      .two-col{grid-template-columns:1fr}
+      .hero h1{font-size:46px}
+      .card h2{font-size:31px}
+      .card p,.card li{font-size:22px}
+    }
+
+    @media(max-width:850px){
+      body{overflow:auto}
+      .app{display:block;height:auto}
+      .sidebar,.app.collapsed .sidebar{width:100%;min-width:100%;height:auto}
+      .main{display:block}
+      .topbar{height:auto;flex-wrap:wrap}
+      .content-scroll{height:auto;overflow:visible}
+      .page-badge{width:100%}
+      .hero h1{font-size:38px}
+      .card h2{font-size:28px}
+      .card h3{font-size:24px}
+      .card p,.card li,.note-row p,.photo-card p{font-size:20px}
+      .nav-btn,.side-btn{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">📚</div>
+        <div class="brand-text">
+          <h1>RUSSIAN PRO</h1>
+          <p>9 сынып • Урок 37</p>
+        </div>
+      </div>
+
+      <div class="side-controls">
+        <button class="side-btn" id="toggleSidebarBtn">
+          <span class="icon">☰</span>
+          <span class="nav-label">Панельді жасыру</span>
+        </button>
+
+        <button class="side-btn" id="fullscreenBtn">
+          <span class="icon">⛶</span>
+          <span class="nav-label">Толық экран</span>
+        </button>
+      </div>
+
+      <div class="zoom-box">
+        <div class="side-title">Масштаб</div>
+        <div class="zoom-row">
+          <button class="small-btn" id="zoomOutBtn">−</button>
+          <div class="zoom-text" id="zoomValue">100%</div>
+          <button class="small-btn" id="zoomInBtn">+</button>
+          <button class="small-btn" id="zoomResetBtn">100</button>
+        </div>
+      </div>
+
+      <div class="status-box">
+        <div class="side-title">Сабақ уақыты</div>
+        <div class="status-item">
+          <div class="status-label status-text">Алматы уақыты</div>
+          <div class="status-value" id="clock">00:00:00</div>
+        </div>
+        <div class="status-item">
+          <div class="status-label status-text">Таймер</div>
+          <div class="status-value" id="timer">45:00</div>
+        </div>
+        <div class="action-row">
+          <button class="action-btn secondary" id="startTimerBtn">▶ Бастау</button>
+          <button class="action-btn secondary" id="pauseTimerBtn">⏸ Тоқтату</button>
+          <button class="action-btn secondary" id="resetTimerBtn">↺ Қайта</button>
+        </div>
+      </div>
+
+      <div class="side-title">Сабақ бөлімдері</div>
+      <div class="nav" id="nav"></div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2 id="pageTitle">Урок 37. Изложение «Подарок»</h2>
+          <p>Русский язык и литература • 9 класс</p>
+        </div>
+        <div class="page-badge" id="pageCounter">1 / 10</div>
+      </div>
+
+      <div class="content-scroll" id="contentScroll">
+        <div class="slide" id="slide"></div>
+
+        <div class="pager">
+          <button id="prevBtn">← Алдыңғы</button>
+          <button id="nextBtn">Келесі →</button>
+        </div>
+
+        <div class="footer">
+          Автор: <strong>BY AIARU</strong>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const menu = [
+      ["🏠","Басты бет"],
+      ["🎯","Сабақ мақсаты"],
+      ["📖","Что такое изложение?"],
+      ["🎁","Текст «Подарок»"],
+      ["📝","Толық конспект"],
+      ["📚","Словарная работа"],
+      ["✍️","Практика"],
+      ["⚡","Кто быстрее?"],
+      ["✅","Тест"],
+      ["🏁","Қорытынды"]
+    ];
+
+    const app = document.getElementById("app");
+    const nav = document.getElementById("nav");
+    const slide = document.getElementById("slide");
+    const pageTitle = document.getElementById("pageTitle");
+    const pageCounter = document.getElementById("pageCounter");
+    const contentScroll = document.getElementById("contentScroll");
+
+    let page = 0;
+    let zoom = 100;
+
+    const conspectData = [
+      ["Изложение","Изложение — это письменный пересказ прослушанного или прочитанного текста с сохранением его содержания и последовательности."],
+      ["Тема текста","Тема — это то, о чём говорится в тексте."],
+      ["Основная мысль","Основная мысль — главная идея, которую автор хочет донести до читателя."],
+      ["План","План помогает передать текст по частям и не нарушить порядок событий."],
+      ["Микротема","Микротема — небольшая смысловая часть текста."],
+      ["Абзац","Абзац оформляет законченную часть мысли."],
+      ["Ключевые слова","Ключевые слова помогают восстановить содержание текста."],
+      ["Вступление","Во вступлении вводится ситуация, герои или обстоятельства."],
+      ["Основная часть","В основной части происходят главные события рассказа."],
+      ["Заключение","В заключении подводится итог и раскрывается смысл истории."],
+      ["Заголовок","Заголовок отражает тему или главную идею произведения."],
+      ["Сюжет","Сюжет — последовательность событий в тексте."],
+      ["Герой","Герой — действующее лицо произведения."],
+      ["Деталь","Художественная деталь помогает лучше понять ситуацию и настроение."],
+      ["Пересказ","Пересказ должен быть связным, логичным и грамотным."],
+      ["Связность речи","Связность речи обеспечивается правильным порядком предложений и словами-связками."],
+      ["Слова-связки","Сначала, потом, затем, однажды, наконец — эти слова помогают связать части текста."],
+      ["Лексическая работа","Перед изложением нужно понять значение трудных слов."],
+      ["Подарок","Подарок — это знак внимания, заботы, уважения или любви."],
+      ["Доброта","Доброта проявляется в поступках человека по отношению к другим."],
+      ["Благодарность","Благодарность — чувство признательности за добро и заботу."],
+      ["Идея рассказа","Настоящая ценность подарка определяется не ценой, а искренностью и душевным теплом."],
+      ["Подготовка к изложению","Нужно определить тему, основную мысль, героев, ключевые слова и план."],
+      ["Речевые ошибки","В изложении нельзя нарушать логику, повторять одно и то же и искажать содержание."],
+      ["Грамотность","Важно соблюдать орфографические и пунктуационные нормы."],
+      ["Вывод","Хорошее изложение — это точная, связная и грамотная передача чужой мысли."]
+    ];
+
+    const quickItems = [
+      {q:"Что такое изложение?", a:"Изложение — это письменный пересказ текста с сохранением содержания и последовательности."},
+      {q:"Что нужно определить перед написанием изложения?", a:"Нужно определить тему, основную мысль, героев, план и ключевые слова."},
+      {q:"Для чего нужен план?", a:"План помогает передать текст по частям, логично и без пропусков."},
+      {q:"Что такое основная мысль?", a:"Это главная идея текста, то, что автор хочет сказать читателю."},
+      {q:"Какова возможная идея рассказа «Подарок»?", a:"Не цена подарка важна, а искренность, забота и доброе отношение."},
+      {q:"Какие слова-связки можно использовать?", a:"Сначала, потом, затем, после этого, наконец."},
+      {q:"Что нельзя делать в изложении?", a:"Нельзя искажать смысл текста, путать порядок событий и допускать речевые ошибки."},
+      {q:"Что такое микротема?", a:"Это небольшая смысловая часть текста."},
+      {q:"Что помогает точно передать текст?", a:"Ключевые слова, план, внимательное чтение и понимание содержания."},
+      {q:"Какой должен быть язык изложения?", a:"Связный, грамотный, понятный и последовательный."}
+    ];
+
+    const tests = [
+      {
+        q:"1. Что такое изложение?",
+        options:[
+          "Письмо другу",
+          "Письменный пересказ текста",
+          "Стихотворение",
+          "Диалог"
+        ],
+        answer:1
+      },
+      {
+        q:"2. Что нужно определить сначала?",
+        options:[
+          "Цвет тетради",
+          "Тему и основную мысль текста",
+          "Только количество строк",
+          "Фамилию автора и всё"
+        ],
+        answer:1
+      },
+      {
+        q:"3. Для чего нужен план?",
+        options:[
+          "Чтобы украсить страницу",
+          "Чтобы писать быстрее без смысла",
+          "Чтобы логично передать содержание",
+          "Чтобы заменить текст"
+        ],
+        answer:2
+      },
+      {
+        q:"4. Какая возможная тема текста «Подарок»?",
+        options:[
+          "Спор учеников",
+          "Подарок как проявление доброты и внимания",
+          "Погода зимой",
+          "Путешествие по морю"
+        ],
+        answer:1
+      },
+      {
+        q:"5. Что отражает заголовок?",
+        options:[
+          "Тему или главную идею",
+          "Только имя автора",
+          "Только место действия",
+          "Случайное слово"
+        ],
+        answer:0
+      },
+      {
+        q:"6. Что относится к словам-связкам?",
+        options:[
+          "Стол, окно, ручка",
+          "Сначала, затем, наконец",
+          "Весёлый, красный, быстрый",
+          "Вчера, школа, учитель"
+        ],
+        answer:1
+      },
+      {
+        q:"7. Что важно сохранить в изложении?",
+        options:[
+          "Содержание и последовательность событий",
+          "Только одно предложение",
+          "Только заголовок",
+          "Только последнюю часть"
+        ],
+        answer:0
+      },
+      {
+        q:"8. Какова главная идея хорошего подарка?",
+        options:[
+          "Главное — высокая цена",
+          "Главное — редкая упаковка",
+          "Главное — искренность и внимание",
+          "Главное — количество вещей"
+        ],
+        answer:2
+      }
+    ];
+
+    let quickPool = [];
+    let currentQuick = null;
+    let currentQuickShown = false;
+
+    function safe(text){
+      return String(text)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;");
+    }
+
+    function renderNav(){
+      nav.innerHTML = menu.map((item, index) => `
+        <button class="nav-btn ${index===page ? "active" : ""}" data-page="${index}">
+          <span class="nav-icon">${item[0]}</span>
+          <span class="nav-label">${item[1]}</span>
+        </button>
+      `).join("");
+
+      nav.querySelectorAll(".nav-btn").forEach(btn=>{
+        btn.onclick = () => {
+          page = Number(btn.dataset.page);
+          render();
+        };
+      });
+    }
+
+    function heroGallery(){
+      return `
+        <div class="grid">
+          <div class="photo-card">
+            <div class="photo-icon">📚</div>
+            <h3>Учебник</h3>
+            <p>9 класс. Русский язык и литература. Урок 37.</p>
+          </div>
+          <div class="photo-card">
+            <div class="photo-icon">🎁</div>
+            <h3>Тема урока</h3>
+            <p>Изложение «Подарок» — учимся понимать текст и передавать его содержание.</p>
+          </div>
+          <div class="photo-card">
+            <div class="photo-icon">✍️</div>
+            <h3>Практика</h3>
+            <p>План, ключевые слова, упражнения, тест и итоговая письменная работа.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function home(){
+      return `
+        <section class="hero">
+          <span class="eyebrow">УРОК 37 • 9 СЫНЫП</span>
+          <h1>Изложение «Подарок»</h1>
+          <p class="big">
+            Бүгінгі сабақта біз мәтіннің тақырыбын, негізгі ойын,
+            жоспарын анықтап, әдемі әрі сауатты изложение жазуға дайындаламыз.
+          </p>
+        </section>
+
+        ${heroGallery()}
+
+        <section class="card">
+          <h2>Басты сұрақтар</h2>
+          <ul>
+            <li>Изложение дегеніміз не?</li>
+            <li>Тақырып пен негізгі ойды қалай ажыратамыз?</li>
+            <li>«Подарок» мәтінінің тәрбиелік мәні неде?</li>
+            <li>Жоспар арқылы мазмұнды қалай дұрыс жеткіземіз?</li>
+          </ul>
+        </section>
+      `;
+    }
+
+    function goals(){
+      return `
+        <section class="card">
+          <span class="eyebrow">САБАҚ МАҚСАТЫ</span>
+          <h2>Нені үйренеміз?</h2>
+          <ul>
+            <li>Изложение ұғымын түсіну.</li>
+            <li>Мәтіннің тақырыбы мен негізгі ойын анықтау.</li>
+            <li>Тірек сөздер мен жоспар құрастыру.</li>
+            <li>Сауатты, байланысты жазуға дағдылану.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>45 минуттық жоспар</h2>
+          <div class="badge-list">
+            <span class="badge">3 мин — кіріспе</span>
+            <span class="badge">7 мин — теория</span>
+            <span class="badge">8 мин — мәтінмен жұмыс</span>
+            <span class="badge">10 мин — конспект</span>
+            <span class="badge">7 мин — практика</span>
+            <span class="badge">5 мин — тест</span>
+            <span class="badge">5 мин — қорытынды</span>
+          </div>
+        </section>
+      `;
+    }
+
+    function theory(){
+      return `
+        <section class="card">
+          <span class="eyebrow">ТЕОРИЯ</span>
+          <h2>Что такое изложение?</h2>
+          <p>
+            Изложение — бұл берілген мәтінді түсініп,
+            оның мазмұнын жүйелі, сауатты және дәл жеткізіп жазу.
+          </p>
+          <ul>
+            <li>Алдымен мәтінді мұқият оқып не тыңдап алу керек.</li>
+            <li>Кейіпкерлерді, оқиғаны және негізгі ойды анықтау керек.</li>
+            <li>Мәтінді бөліктерге бөліп, жоспар құру қажет.</li>
+            <li>Кілт сөздерді белгілеу маңызды.</li>
+            <li>Мазмұнды өз сөзіңмен, бірақ мағынасын бұзбай жеткізу керек.</li>
+          </ul>
+        </section>
+
+        <section class="two-col">
+          <section class="card">
+            <h2>Жазу алгоритмі</h2>
+            <ol>
+              <li>Тақырыпты анықтау.</li>
+              <li>Негізгі ойды табу.</li>
+              <li>Микротемаларды ажырату.</li>
+              <li>Жоспар құру.</li>
+              <li>Кілт сөздерді жазу.</li>
+              <li>Изложение жазу.</li>
+              <li>Қателерді тексеру.</li>
+            </ol>
+          </section>
+
+          <section class="card">
+            <h2>Есте сақта!</h2>
+            <ul>
+              <li>Оқиғалардың ретін бұзба.</li>
+              <li>Артық қайталаудан сақтан.</li>
+              <li>Абзацтарды дұрыс бөл.</li>
+              <li>Орфография мен тыныс белгілерін тексер.</li>
+            </ul>
+          </section>
+        </section>
+      `;
+    }
+
+    function textGift(){
+      return `
+        <section class="card">
+          <span class="eyebrow">МӘТІНМЕН ЖҰМЫС</span>
+          <h2>«Подарок» тақырыбына дайындық</h2>
+          <p>
+            Бұл сабақта «Подарок» мәтінінің толық түпнұсқасын жаттап жазбаймыз.
+            Біз оның мазмұнын түсінуге, ойды ашуға және изложение жазуға дайындаламыз.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Мүмкін болатын мазмұн</h2>
+          <p>
+            Әңгімеде кейіпкер жақын адамына сыйлық дайындайды.
+            Сырт көзге бұл сыйлық аса қымбат болмауы мүмкін,
+            бірақ оның артында үлкен ықылас, еңбек және жүрек жылуы жатады.
+            Оқиға соңында сыйлықтың бағасы ақшамен емес,
+            адамның шынайы сезімімен өлшенетіні байқалады.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Мәтіннің тақырыбы мен идеясы</h2>
+          <ul>
+            <li><b>Тақырыбы:</b> сыйлық, мейірім, жақын адамға құрмет көрсету.</li>
+            <li><b>Негізгі ойы:</b> нағыз сыйлықтың құндылығы оның бағасында емес, шынайылығында.</li>
+            <li><b>Тәрбиелік мәні:</b> қамқорлық, алғыс, ізгілік, адамгершілік.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Жоспар үлгісі</h2>
+          <ol>
+            <li>Сыйлық жасау туралы ой.</li>
+            <li>Кейіпкердің дайындалуы.</li>
+            <li>Кездескен қиындықтар.</li>
+            <li>Сыйлықты табыстау сәті.</li>
+            <li>Алушының қуанышы.</li>
+            <li>Оқиғаның негізгі қорытындысы.</li>
+          </ol>
+        </section>
+      `;
+    }
+
+    function conspect(){
+      return `
+        <section class="card">
+          <span class="eyebrow">КОНСПЕКТ</span>
+          <h2>Дәптерге әдемі конспект</h2>
+          <p>
+            Төмендегі анықтамаларды дәптерге жазуға болады.
+            Барлығы үлкейтіліп, анық көрінетін етіп берілген.
+          </p>
+        </section>
+
+        <section class="note-sheet">
+          ${conspectData.map((item, i) => `
+            <div class="note-row">
+              <div class="note-num">${i+1}</div>
+              <div>
+                <h4>${safe(item[0])}</h4>
+                <p>${safe(item[1])}</p>
+              </div>
+            </div>
+          `).join("")}
+        </section>
+
+        <section class="card">
+          <h2>Дайын қорытынды</h2>
+          <p>
+            Изложение жазу үшін мәтінді мұқият түсіну қажет.
+            Оқушы мәтіннің тақырыбын, негізгі ойын, кейіпкерлерін және оқиға ретін анықтауы керек.
+            «Подарок» тақырыбы арқылы біз шынайы сыйлықтың бағасы заттың құнында емес,
+            адамның көңілінде екенін түсінеміз.
+            Жоспар мен тірек сөздер мазмұнды ретімен жеткізуге көмектеседі.
+            Сондықтан жақсы изложение — бұл мағынаны дәл, байланысты және сауатты жеткізген жұмыс.
+          </p>
+
+          <div class="action-row">
+            <button class="action-btn" id="copyConspectBtn">📋 Конспектті көшіру</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function vocab(){
+      return `
+        <section class="card">
+          <span class="eyebrow">СӨЗДІК ЖҰМЫСЫ</span>
+          <h2>Тірек сөздер мен сөз тіркестері</h2>
+          <div class="grid">
+            <div class="photo-card">
+              <div class="photo-icon">🎁</div>
+              <h3>Подарок</h3>
+              <p>Сыйлық, знак внимания, проявление уважения и доброты.</p>
+            </div>
+            <div class="photo-card">
+              <div class="photo-icon">💛</div>
+              <h3>Искренность</h3>
+              <p>Шынайылық, адал көңіл, жүректен шығатын сезім.</p>
+            </div>
+            <div class="photo-card">
+              <div class="photo-icon">🙏</div>
+              <h3>Благодарность</h3>
+              <p>Алғыс, признательность за добро и внимание.</p>
+            </div>
+            <div class="photo-card">
+              <div class="photo-icon">🤝</div>
+              <h3>Забота</h3>
+              <p>Қамқорлық, внимание к близкому человеку.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Ключевые слова</h2>
+          <div class="badge-list">
+            <span class="badge">подарок</span>
+            <span class="badge">внимание</span>
+            <span class="badge">доброта</span>
+            <span class="badge">искренность</span>
+            <span class="badge">радость</span>
+            <span class="badge">благодарность</span>
+            <span class="badge">забота</span>
+            <span class="badge">тепло</span>
+            <span class="badge">память</span>
+            <span class="badge">уважение</span>
+          </div>
+        </section>
+      `;
+    }
+
+    function practice(){
+      return `
+        <section class="card">
+          <span class="eyebrow">ПРАКТИКА</span>
+          <h2>Жаттығулар</h2>
+          <p>
+            Алдымен өзің орындап көр.
+            Жауабы бірден көрінбейді — батырманы ашқан кезде ғана шығады.
+          </p>
+        </section>
+
+        <section class="practice-block">
+          <h3>1-тапсырма. Мәтіннің тақырыбын анықта</h3>
+          <p>«Подарок» мәтінінің мүмкін болатын тақырыбын жаз.</p>
+          <details>
+            <summary>Жауап көрсету</summary>
+            <div class="answer-box">
+              Тақырыбы: сыйлық, адамгершілік, мейірім, жақын адамға құрмет.
+            </div>
+          </details>
+        </section>
+
+        <section class="practice-block">
+          <h3>2-тапсырма. Негізгі ойды тап</h3>
+          <p>Әңгіме бізге қандай ой айтады?</p>
+          <details>
+            <summary>Жауап көрсету</summary>
+            <div class="answer-box">
+              Негізгі ойы: нағыз сыйлықтың құндылығы оның бағасында емес, шынайы көңілінде.
+            </div>
+          </details>
+        </section>
+
+        <section class="practice-block">
+          <h3>3-тапсырма. Жоспарды ретке келтір</h3>
+          <p>Төмендегі бөліктерді дұрыс ретке қой: табыстау сәті, дайындық, қорытынды, ойдың тууы.</p>
+          <details>
+            <summary>Жауап көрсету</summary>
+            <div class="answer-box">
+              Дұрыс реті: 1) ойдың тууы; 2) дайындық; 3) табыстау сәті; 4) қорытынды.
+            </div>
+          </details>
+        </section>
+
+        <section class="practice-block">
+          <h3>4-тапсырма. Кілт сөздер жаз</h3>
+          <p>5–6 кілт сөз жазып көр.</p>
+          <details>
+            <summary>Жауап көрсету</summary>
+            <div class="answer-box">
+              Мысалы: подарок, забота, внимание, радость, благодарность, искренность.
+            </div>
+          </details>
+        </section>
+
+        <section class="practice-block">
+          <h3>5-тапсырма. Бір сөйлеммен қорытынды жаз</h3>
+          <p>Мәтіннің тәрбиелік мәнін бір сөйлеммен айт.</p>
+          <details>
+            <summary>Жауап көрсету</summary>
+            <div class="answer-box">
+              Бұл әңгіме адамның мейірімі мен ықыласы кез келген қымбат заттан жоғары екенін көрсетеді.
+            </div>
+          </details>
+        </section>
+      `;
+    }
+
+    function quick(){
+      return `
+        <section class="card">
+          <span class="eyebrow">ЖЫЛДАМ СҰРАҚ</span>
+          <h2>⚡ Кто быстрее?</h2>
+          <p>
+            Батырманы басқанда кездейсоқ сұрақ шығады.
+            Алдымен оқушы жауап береді, содан кейін ғана дұрыс жауапты көрсетуге болады.
+          </p>
+
+          <div class="quick-box">
+            <div class="quick-question" id="quickQuestion">Бастау үшін «Кездейсоқ сұрақ» батырмасын бас.</div>
+            <div class="quick-answer" id="quickAnswer"></div>
+
+            <div class="action-row">
+              <button class="action-btn" id="nextQuickBtn">🎲 Кездейсоқ сұрақ</button>
+              <button class="action-btn secondary" id="showQuickAnswerBtn">👁 Жауапты көрсету</button>
+              <button class="action-btn secondary" id="resetQuickBtn">↺ Қайта бастау</button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function testPage(){
+      return `
+        <section class="card">
+          <span class="eyebrow">ТЕКСЕРУ</span>
+          <h2>✅ Интерактивті тест</h2>
+          <p>Әр сұрақтан бір дұрыс жауап таңда.</p>
+        </section>
+
+        <div id="testWrap"></div>
+
+        <section class="card">
+          <div class="action-row">
+            <button class="action-btn" id="checkTestBtn">📝 Тестті тексеру</button>
+            <button class="action-btn secondary" id="resetTestBtn">↺ Тазалау</button>
+          </div>
+          <div class="test-result" id="testResult"></div>
+        </section>
+      `;
+    }
+
+    function finalPage(){
+      return `
+        <section class="hero">
+          <span class="eyebrow">ҚОРЫТЫНДЫ</span>
+          <h1>Сабақты бекіту</h1>
+          <p class="big">
+            Бүгін біз изложение жазудың негізгі қадамдарын қайталадық:
+            тақырыпты анықтау, негізгі ойды табу, жоспар құру,
+            кілт сөздер жазу және мазмұнды байланысты түрде жеткізу.
+          </p>
+        </section>
+
+        <section class="card">
+          <h2>Нені меңгердік?</h2>
+          <ul>
+            <li>Изложение дегеніміз не екенін түсіндік.</li>
+            <li>«Подарок» мәтінінің мүмкін болатын идеясын талдадық.</li>
+            <li>Жоспар, кілт сөздер және қорытынды жасадық.</li>
+            <li>Жаттығу мен тест арқылы білімді бекіттік.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Үй жұмысы</h2>
+          <ul>
+            <li>Дәптерге «Подарок» тақырыбы бойынша жоспарды жаз.</li>
+            <li>Жоспарға сүйеніп 1 толық изложение жаз.</li>
+            <li>Кемінде 120–150 сөз қолдануға тырыс.</li>
+            <li>Орфографиялық және пунктуациялық қателерді тексер.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>Бағалау өлшемдері</h2>
+          <ul>
+            <li>Мазмұнның дәлдігі</li>
+            <li>Оқиға ретін сақтау</li>
+            <li>Жоспарды дұрыс қолдану</li>
+            <li>Сауаттылық</li>
+            <li>Тілдің байланыстылығы</li>
+          </ul>
+        </section>
+      `;
+    }
+
+    const pages = [
+      home,
+      goals,
+      theory,
+      textGift,
+      conspect,
+      vocab,
+      practice,
+      quick,
+      testPage,
+      finalPage
+    ];
+
+    function render(){
+      pageTitle.textContent = menu[page][1];
+      pageCounter.textContent = (page + 1) + " / " + pages.length;
+      slide.innerHTML = pages[page]();
+      renderNav();
+      attachPageLogic();
+      contentScroll.scrollTop = 0;
+      window.scrollTo(0,0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      applyZoom();
+    }
+
+    function attachPageLogic(){
+      const copyBtn = document.getElementById("copyConspectBtn");
+      if(copyBtn){
+        copyBtn.onclick = () => {
+          const text = conspectData.map((item, i) =>
+            (i+1) + ". " + item[0] + " — " + item[1]
+          ).join("\n");
+
+          const area = document.createElement("textarea");
+          area.value = text;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          area.remove();
+          alert("Конспект көшірілді!");
+        };
+      }
+
+      if(page === 7){
+        bindQuick();
+      }
+
+      if(page === 8){
+        renderTest();
+      }
+    }
+
+    function shuffle(array){
+      const arr = [...array];
+      for(let i = arr.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function bindQuick(){
+      const qEl = document.getElementById("quickQuestion");
+      const aEl = document.getElementById("quickAnswer");
+      const nextBtn = document.getElementById("nextQuickBtn");
+      const showBtn = document.getElementById("showQuickAnswerBtn");
+      const resetBtn = document.getElementById("resetQuickBtn");
+
+      if(quickPool.length === 0){
+        quickPool = shuffle([...Array(quickItems.length).keys()]);
+      }
+
+      function nextQuick(){
+        if(quickPool.length === 0){
+          quickPool = shuffle([...Array(quickItems.length).keys()]);
+        }
+        currentQuick = quickPool.pop();
+        currentQuickShown = false;
+        qEl.textContent = quickItems[currentQuick].q;
+        aEl.style.display = "none";
+        aEl.textContent = quickItems[currentQuick].a;
+      }
+
+      nextBtn.onclick = nextQuick;
+
+      showBtn.onclick = () => {
+        if(currentQuick === null){
+          nextQuick();
+        }
+        currentQuickShown = true;
+        aEl.style.display = "block";
+      };
+
+      resetBtn.onclick = () => {
+        quickPool = shuffle([...Array(quickItems.length).keys()]);
+        currentQuick = null;
+        currentQuickShown = false;
+        qEl.textContent = "Бастау үшін «Кездейсоқ сұрақ» батырмасын бас.";
+        aEl.style.display = "none";
+        aEl.textContent = "";
+      };
+    }
+
+    const selectedAnswers = {};
+
+    function renderTest(){
+      const wrap = document.getElementById("testWrap");
+      wrap.innerHTML = tests.map((item, qi) => `
+        <section class="test-card card">
+          <h3>${item.q}</h3>
+          ${item.options.map((opt, oi) => `
+            <button class="option-btn"
+                    data-q="${qi}"
+                    data-o="${oi}">
+              ${String.fromCharCode(65 + oi)}. ${opt}
+            </button>
+          `).join("")}
+        </section>
+      `).join("");
+
+      wrap.querySelectorAll(".option-btn").forEach(btn => {
+        btn.onclick = () => {
+          const q = btn.dataset.q;
+          const o = Number(btn.dataset.o);
+          selectedAnswers[q] = o;
+
+          wrap.querySelectorAll('.option-btn[data-q="'+q+'"]').forEach(item=>{
+            item.classList.remove("selected");
+          });
+
+          btn.classList.add("selected");
+        };
+      });
+
+      document.getElementById("checkTestBtn").onclick = checkTest;
+      document.getElementById("resetTestBtn").onclick = resetTest;
+    }
+
+    function checkTest(){
+      const result = document.getElementById("testResult");
+      let score = 0;
+
+      tests.forEach((item, qi) => {
+        const buttons = document.querySelectorAll('.option-btn[data-q="'+qi+'"]');
+        buttons.forEach(btn => {
+          btn.classList.remove("correct","wrong");
+          const opt = Number(btn.dataset.o);
+          if(opt === item.answer){
+            btn.classList.add("correct");
+          }
+          if(selectedAnswers[qi] === opt && opt !== item.answer){
+            btn.classList.add("wrong");
+          }
+        });
+
+        if(selectedAnswers[qi] === item.answer) score++;
+      });
+
+      result.style.display = "block";
+      result.textContent = "Нәтиже: " + score + " / " + tests.length;
+    }
+
+    function resetTest(){
+      Object.keys(selectedAnswers).forEach(key => delete selectedAnswers[key]);
+      renderTest();
+      const result = document.getElementById("testResult");
+      result.style.display = "none";
+      result.textContent = "";
+    }
+
+    document.getElementById("prevBtn").onclick = () => {
+      if(page > 0){
+        page--;
+        render();
+      }
+    };
+
+    document.getElementById("nextBtn").onclick = () => {
+      if(page < pages.length - 1){
+        page++;
+        render();
+      }
+    };
+
+    document.getElementById("toggleSidebarBtn").onclick = () => {
+      app.classList.toggle("collapsed");
+      const btn = document.getElementById("toggleSidebarBtn").querySelector(".nav-label");
+      if(btn){
+        btn.textContent = app.classList.contains("collapsed")
+          ? "Панельді ашу"
+          : "Панельді жасыру";
+      }
+    };
+
+    document.getElementById("fullscreenBtn").onclick = async () => {
+      if(!document.fullscreenElement){
+        await document.documentElement.requestFullscreen();
+      }else{
+        await document.exitFullscreen();
+      }
+    };
+
+    function applyZoom(){
+      slide.style.transform = "scale(" + (zoom / 100) + ")";
+    }
+
+    document.getElementById("zoomInBtn").onclick = () => {
+      zoom = Math.min(300, zoom + 25);
+      document.getElementById("zoomValue").textContent = zoom + "%";
+      applyZoom();
+    };
+
+    document.getElementById("zoomOutBtn").onclick = () => {
+      zoom = Math.max(50, zoom - 25);
+      document.getElementById("zoomValue").textContent = zoom + "%";
+      applyZoom();
+    };
+
+    document.getElementById("zoomResetBtn").onclick = () => {
+      zoom = 100;
+      document.getElementById("zoomValue").textContent = "100%";
+      applyZoom();
+    };
+
+    function updateClock(){
+      const now = new Date();
+      const almaty = new Date(now.toLocaleString("en-US",{timeZone:"Asia/Almaty"}));
+      const h = String(almaty.getHours()).padStart(2,"0");
+      const m = String(almaty.getMinutes()).padStart(2,"0");
+      const s = String(almaty.getSeconds()).padStart(2,"0");
+      document.getElementById("clock").textContent = h + ":" + m + ":" + s;
+    }
+
+    let timerSeconds = 45 * 60;
+    let timerInterval = null;
+
+    function drawTimer(){
+      const mm = String(Math.floor(timerSeconds / 60)).padStart(2,"0");
+      const ss = String(timerSeconds % 60).padStart(2,"0");
+      document.getElementById("timer").textContent = mm + ":" + ss;
+    }
+
+    document.getElementById("startTimerBtn").onclick = () => {
+      if(timerInterval) return;
+      timerInterval = setInterval(() => {
+        if(timerSeconds > 0){
+          timerSeconds--;
+          drawTimer();
+        }else{
+          clearInterval(timerInterval);
+          timerInterval = null;
+          alert("45 минут аяқталды!");
+        }
+      },1000);
+    };
+
+    document.getElementById("pauseTimerBtn").onclick = () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    };
+
+    document.getElementById("resetTimerBtn").onclick = () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 45 * 60;
+      drawTimer();
+    };
+
+    setInterval(updateClock,1000);
+    updateClock();
+    drawTimer();
+    render();
+  </script>
+</body>
+</html>
